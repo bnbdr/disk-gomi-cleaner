@@ -1,5 +1,5 @@
 #!/bin/bash
-# Installs the newest Disk Gomi Cleaner release into /Applications (or ~/Applications).
+# Installs the newest Disk Gomi Cleaner build (the release tagged "latest") into /Applications (or ~/Applications).
 #   curl -fsSL https://raw.githubusercontent.com/bnbdr/disk-gomi-cleaner/main/install.sh | bash
 # A specific version: ... | VERSION=0.1.0 bash
 set -euo pipefail
@@ -17,11 +17,8 @@ if [ -n "${VERSION:-}" ]; then
   VERSION="${VERSION#v}"
   url="https://github.com/$REPO/releases/download/v$VERSION/Disk-Gomi-Cleaner-$VERSION.zip"
 else
-  # newest release first; includes prereleases (unsigned builds)
-  url=$(curl -fsSL "https://api.github.com/repos/$REPO/releases?per_page=10" \
-    | grep -o '"browser_download_url": *"[^"]*/Disk-Gomi-Cleaner-[^"]*\.zip"' \
-    | head -n 1 | sed 's/.*"\(https[^"]*\)"$/\1/') || true
-  [ -n "$url" ] || fail "no release found at https://github.com/$REPO/releases"
+  # the rolling "latest" release always holds the newest build
+  url="https://github.com/$REPO/releases/download/latest/Disk-Gomi-Cleaner.zip"
 fi
 
 tmp=$(mktemp -d)
