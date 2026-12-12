@@ -1,5 +1,7 @@
 # Disk Gomi Cleaner
 
+![Disk Gomi Cleaner showing a map of four drives](screenshot.png)
+
 ## Install
 
 In Terminal:
