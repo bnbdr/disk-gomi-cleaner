@@ -1,7 +1,7 @@
 #!/bin/bash
 # Installs the newest Disk Gomi Cleaner build (the release tagged "latest") into /Applications (or ~/Applications).
 #   curl -fsSL https://raw.githubusercontent.com/bnbdr/disk-gomi-cleaner/main/install.sh | bash
-# A specific version: ... | VERSION=0.1.0 bash
+# A specific version: ... | bash -s 0.1.0   (or ... | VERSION=0.1.0 bash)
 set -euo pipefail
 
 REPO="bnbdr/disk-gomi-cleaner"
@@ -13,7 +13,8 @@ fail() { echo "Error: $*" >&2; exit 1; }
 major=$(sw_vers -productVersion | cut -d. -f1)
 [ "$major" -ge 14 ] || fail "Disk Gomi Cleaner needs macOS 14 or later (this Mac has $(sw_vers -productVersion))."
 
-if [ -n "${VERSION:-}" ]; then
+VERSION="${1:-${VERSION:-latest}}"
+if [ "$VERSION" != "latest" ]; then
   VERSION="${VERSION#v}"
   url="https://github.com/$REPO/releases/download/v$VERSION/Disk-Gomi-Cleaner-$VERSION.zip"
 else
